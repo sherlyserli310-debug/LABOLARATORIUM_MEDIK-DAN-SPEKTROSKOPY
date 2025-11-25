@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anggota - Lab Fisika Medik & Spektroskopi</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --unhas-maroon: #8B1538;
+      --unhas-gold: #D4AF37;
+      --unhas-light: #FFF8E7;
+      --unhas-dark: #5A0E24;
+      --text-dark: #2c3e50;
+      --gray-light: #f8f9fa;
+    }
+
+    * {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(135deg, var(--unhas-maroon) 0%, var(--unhas-dark) 100%) !important;
+      box-shadow: 0 2px 20px rgba(139, 21, 56, 0.3);
+      padding: 1rem 0;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: white !important;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .navbar-brand img {
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover img {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .nav-link {
+      color: rgba(255,255,255,0.9) !important;
+      font-weight: 500;
+      transition: all 0.3s;
+      padding: 0.5rem 1rem !important;
+      margin: 0 0.2rem;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--unhas-gold);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .nav-link:hover::after {
+      width: 80%;
+    }
+
+    .nav-link:hover {
+      color: var(--unhas-gold) !important;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Hero Section */
+    .hero-anggota {
+      background: linear-gradient(135deg, var(--unhas-maroon) 0%, var(--unhas-dark) 50%, #3a0818 100%);
+      color: white;
+      padding: 8rem 2rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-anggota::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* Section Styles */
+    .section-container {
+      margin-top: -4rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .section-title {
+      color: var(--unhas-maroon);
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+      position: relative;
+      padding-bottom: 1rem;
+      text-align: center;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--unhas-maroon), var(--unhas-gold));
+      border-radius: 2px;
+    }
+
+    /* Kepala Lab Card */
+    .kepala-lab-card {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      margin-bottom: 3rem;
+      text-align: center;
+      border: 3px solid var(--unhas-gold);
+    }
+
+    .kepala-lab-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--unhas-gold);
+      box-shadow: 0 8px 25px rgba(139, 21, 56, 0.3);
+      margin: 0 auto 1.5rem;
+      display: block;
+      background: var(--gray-light);
+    }
+
+    .kepala-lab-name {
+      color: var(--unhas-maroon);
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .kepala-lab-title {
+      color: var(--unhas-gold);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+
+    /* Dosen Cards */
+    .dosen-section {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      margin-bottom: 3rem;
+    }
+
+    .dosen-card {
+      background: var(--gray-light);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--unhas-maroon);
+      height: 100%;
+    }
+
+    .dosen-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(139, 21, 56, 0.2);
+    }
+
+    .dosen-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--unhas-maroon);
+      margin: 0 auto 1rem;
+      display: block;
+      background: white;
+    }
+
+    .dosen-name {
+      color: var(--unhas-maroon);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Mahasiswa Cards */
+    .mahasiswa-section {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .mahasiswa-card {
+      background: var(--gray-light);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--unhas-gold);
+    }
+
+    .mahasiswa-card:hover {
+      transform: translateX(8px);
+      box-shadow: 0 5px 20px rgba(139, 21, 56, 0.15);
+      background: white;
+    }
+
+    .mahasiswa-number {
+      background: linear-gradient(135deg, var(--unhas-maroon), var(--unhas-dark));
+      color: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .mahasiswa-info {
+      flex: 1;
+    }
+
+    .mahasiswa-name {
+      color: var(--unhas-maroon);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .mahasiswa-nim {
+      color: #6c757d;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--unhas-dark) 0%, var(--unhas-maroon) 100%);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      font-weight: 300;
+      margin-top: 4rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-anggota {
+        padding: 6rem 1rem 4rem;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .kepala-lab-card,
+      .dosen-section,
+      .mahasiswa-section {
+        padding: 2rem 1.5rem;
+      }
+
+      .mahasiswa-card {
+        flex-direction: row;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/Logo-Resmi-Unhas-1.png" alt="Logo UNHAS" height="45">
+        <span>Lab Fisika Medik & Spektroskopi</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link active" href="info-lab.html">Informasi Lab</a></li>
+          <li class="nav-item"><a class="nav-link" href="biodata.html">Biodata</a></li>
+          <li class="nav-item"><a class="nav-link" href="anggota.html">Anggota</a></li>
+          <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+        </ul>
+      </div>    
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-anggota">
+    <div class="container text-center">
+      <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 1rem;">Anggota Laboratorium</h1>
+      <p style="font-size: 1.2rem; color: var(--unhas-gold);">Fisika Medik & Spektroskopi</p>
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <section>
+    <div class="container section-container">
+      
+      <!-- Kepala Laboratorium -->
+      <div class="kepala-lab-card">
+        <img src="images/Galeri Dosen/Prof Syamsir.jpg" alt="Prof. Dr. Syamsir Dewang" class="kepala-lab-photo">
+        <h2 class="kepala-lab-name">Prof. Dr. Syamsir Dewang, M.Eng.Sc</h2>
+        <p class="kepala-lab-title"><i class="bi bi-award-fill me-2"></i>Kepala Laboratorium</p>
+      </div>
+
+      <!-- Dosen -->
+      <div class="dosen-section">
+        <h3 class="section-title"><i class="bi bi-mortarboard-fill me-3"></i>Dosen Laboratorium</h3>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="dosen-card">
+              <img src="images/Galeri Dosen/Sri Dewi Astuty.jpg" alt="Sri Dewi Astuti" class="dosen-photo">
+              <h4 class="dosen-name">Sri Dewi Astuti S.Si., M.Si., F.Med</h4>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="dosen-card">
+              <img src="https://i0.wp.com/digitalhealthskills.com/wp-content/uploads/2022/11/3da39-no-user-image-icon-27.png?fit=500%2C500&ssl=1" alt="Ajeng Anggreany Ibrahim" class="dosen-photo">
+              <h4 class="dosen-name">Ajeng Anggreany Ibrahim S.Pd., M.Si</h4>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="dosen-card">
+              <img src="https://i0.wp.com/digitalhealthskills.com/wp-content/uploads/2022/11/3da39-no-user-image-icon-27.png?fit=500%2C500&ssl=1" alt="Ayu Hardianti Pratiwi" class="dosen-photo">
+              <h4 class="dosen-name">Ayu Hardianti Pratiwi S.Pd., M.Si</h4>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="dosen-card">
+              <img src="https://i0.wp.com/digitalhealthskills.com/wp-content/uploads/2022/11/3da39-no-user-image-icon-27.png?fit=500%2C500&ssl=1" alt="Arfinna" class="dosen-photo">
+              <h4 class="dosen-name">Arfinna S.Si., M.Si., F.Med</h4>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="dosen-card">
+              <img src="https://i0.wp.com/digitalhealthskills.com/wp-content/uploads/2022/11/3da39-no-user-image-icon-27.png?fit=500%2C500&ssl=1" alt="Bannu" class="dosen-photo">
+              <h4 class="dosen-name">Bannu S.Si., M.Si</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mahasiswa -->
+      <div class="mahasiswa-section">
+        <h3 class="section-title"><i class="bi bi-people-fill me-3"></i>Mahasiswa Laboratorium</h3>
+        <div class="row">
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">1</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Nur Fadiyah</div>
+                <div class="mahasiswa-nim">H021231011</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">2</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Dea Aulia Masiku</div>
+                <div class="mahasiswa-nim">H021231002</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">3</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Fajriana Aris</div>
+                <div class="mahasiswa-nim">H021231014</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">4</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Icha Nurandhini</div>
+                <div class="mahasiswa-nim">H021231021</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">5</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Andira Maharani</div>
+                <div class="mahasiswa-nim">H021231025</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">6</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Algiza Idam</div>
+                <div class="mahasiswa-nim">H021231028</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">7</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Serli</div>
+                <div class="mahasiswa-nim">H021231032</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">8</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Wirni Aulia Ramadhani</div>
+                <div class="mahasiswa-nim">H021231040</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">9</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">St. Rahmayanti</div>
+                <div class="mahasiswa-nim">H021231044</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">10</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Nurfaika</div>
+                <div class="mahasiswa-nim">H021231048</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">11</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Tasyha Sri Desiana</div>
+                <div class="mahasiswa-nim">H021231049</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">12</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Kasyfil Aziz</div>
+                <div class="mahasiswa-nim">H021231058</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">13</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Suci Rahmayada</div>
+                <div class="mahasiswa-nim">H021231059</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">14</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Armitha Anas</div>
+                <div class="mahasiswa-nim">H021231060</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">15</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Moh. Aryansyah Rizqullah Daenunu</div>
+                <div class="mahasiswa-nim">H021231062</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">16</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Ilma Fadhilah</div>
+                <div class="mahasiswa-nim">H021231064</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">17</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Eka Adelia Putri Sariman</div>
+                <div class="mahasiswa-nim">H021231065</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="mahasiswa-card">
+              <div class="mahasiswa-number">18</div>
+              <div class="mahasiswa-info">
+                <div class="mahasiswa-name">Aqasya Claudia Zahnita</div>
+                <div class="mahasiswa-nim">H021231068</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="mb-2">&copy; 2025 Laboratorium Fisika Medik & Spektroskopi - Universitas Hasanuddin</p>
+      <p class="mb-0">Departemen Fisika, FMIPA UNHAS</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

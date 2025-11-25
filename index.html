@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorium Fisika Medik & Spektroskopi - Universitas Hasanuddin</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --unhas-maroon: #8B1538;
+      --unhas-gold: #D4AF37;
+      --unhas-light: #FFF8E7;
+      --unhas-dark: #5A0E24;
+      --text-dark: #2c3e50;
+      --gray-light: #f8f9fa;
+    }
+
+    * {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(135deg, var(--unhas-maroon) 0%, var(--unhas-dark) 100%) !important;
+      box-shadow: 0 2px 20px rgba(139, 21, 56, 0.3);
+      padding: 1rem 0;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: white !important;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .navbar-brand img {
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover img {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .nav-link {
+      color: rgba(255,255,255,0.9) !important;
+      font-weight: 500;
+      transition: all 0.3s;
+      padding: 0.5rem 1rem !important;
+      margin: 0 0.2rem;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--unhas-gold);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .nav-link:hover::after {
+      width: 80%;
+    }
+
+    .nav-link:hover {
+      color: var(--unhas-gold) !important;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--unhas-maroon) 0%, var(--unhas-dark) 50%, #3a0818 100%);
+      color: white;
+      text-align: center;
+      padding: 10rem 2rem 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .hero .subtitle {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      font-weight: 300;
+      color: var(--unhas-gold);
+      letter-spacing: 1px;
+    }
+
+    .btn-hero {
+      background: var(--unhas-gold);
+      color: var(--unhas-dark);
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+      text-decoration: none;
+      display: inline-block;
+      border: 2px solid var(--unhas-gold);
+    }
+
+    .btn-hero:hover {
+      background: transparent;
+      color: var(--unhas-gold);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 0;
+      position: relative;
+    }
+
+    .section-title {
+      color: var(--unhas-maroon);
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+      text-align: center;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--unhas-maroon), var(--unhas-gold));
+      border-radius: 2px;
+    }
+
+    /* Cards */
+    .card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+      background: white;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--unhas-maroon), var(--unhas-gold));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(139, 21, 56, 0.15);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card-title {
+      color: var(--unhas-maroon);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* Research Cards */
+    .research-card {
+      /* Switch to a flexible layout so the number aligns well with content */
+      position: relative;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start; /* align number with the top of title */
+    }
+
+    .research-card .research-number {
+      /* Remove absolute positioning and make this a fixed-size flex item */
+      position: static;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, var(--unhas-maroon), var(--unhas-dark));
+      color: white;
+      box-shadow: 0 4px 10px rgba(139, 21, 56, 0.3);
+      margin-top: 6px; /* visually align slightly below top edge of card content */
+    }
+
+    /* Ensure headings and paragraph spacing within the flex container are tidy */
+    .research-card h6,
+    .research-card p {
+      margin: 0;
+    }
+
+    /* Responsive adjustments: stack the number above content on small screens */
+    @media (max-width: 768px) {
+      .research-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .research-card .research-number {
+        margin: 0 0 12px 0;
+      }
+    }
+
+    /* Icon Cards */
+    .icon-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .icon-card i {
+      background: linear-gradient(135deg, var(--unhas-maroon), var(--unhas-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    .icon-card:hover i {
+      transform: scale(1.1) rotateY(180deg);
+    }
+
+    /* Background Sections */
+    .bg-light-section {
+      background: linear-gradient(135deg, var(--unhas-light) 0%, #ffffff 100%);
+    }
+
+    .bg-pattern {
+      background-image: 
+        linear-gradient(30deg, rgba(139, 21, 56, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(139, 21, 56, 0.03) 87.5%, rgba(139, 21, 56, 0.03)),
+        linear-gradient(150deg, rgba(139, 21, 56, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(139, 21, 56, 0.03) 87.5%, rgba(139, 21, 56, 0.03)),
+        linear-gradient(30deg, rgba(139, 21, 56, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(139, 21, 56, 0.03) 87.5%, rgba(139, 21, 56, 0.03)),
+        linear-gradient(150deg, rgba(139, 21, 56, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(139, 21, 56, 0.03) 87.5%, rgba(139, 21, 56, 0.03));
+      background-size: 80px 140px;
+      background-position: 0 0, 0 0, 40px 70px, 40px 70px;
+    }
+
+    /* Maps */
+    .map-container {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--unhas-dark) 0%, var(--unhas-maroon) 100%);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      font-weight: 300;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.8s ease;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .hero .subtitle {
+        font-size: 1.1rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .research-card {
+        padding-left: 0;
+        padding-top: 50px;
+      }
+
+      .research-number {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Custom Badge */
+    .category-badge {
+      background: linear-gradient(135deg, var(--unhas-maroon), var(--unhas-gold));
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/Logo-Resmi-Unhas-1.png" alt="Logo UNHAS" height="45">
+        <span>Lab Fisika Medik & Spektroskopi</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link active" href="info-lab.html">Informasi Lab</a></li>
+          <li class="nav-item"><a class="nav-link" href="biodata.html">Biodata</a></li>
+          <li class="nav-item"><a class="nav-link" href="anggota.html">Anggota</a></li>
+          <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="container">
+        <h1>Laboratorium Fisika Medik & Spektroskopi</h1>
+        <p class="subtitle">Departemen Fisika, Universitas Hasanuddin</p>
+        <a href="#profil" class="btn-hero">Jelajahi Lebih Lanjut</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profil Section -->
+  <section id="profil" class="bg-light-section">
+    <div class="container">
+      <h2 class="section-title">Profil Laboratorium</h2>
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 fade-in">
+          <img src="images/UNHAS.jpeg" alt="Laboratorium Fisika Medik" class="img-fluid rounded shadow-lg">
+        </div>
+        <div class="col-lg-6 fade-in">
+          <p class="lead mb-4" style="line-height: 1.8;">
+            Laboratorium Fisika Medik dan Spektroskopi merupakan salah satu laboratorium unggulan di Departemen Fisika FMIPA Universitas Hasanuddin yang berfokus pada penerapan prinsip-prinsip fisika dalam bidang kesehatan, radiologi, serta analisis struktur materi.
+          </p>
+          <p class="lead" style="line-height: 1.8;">
+            Laboratorium ini mendukung kegiatan pendidikan, penelitian, dan pengabdian masyarakat dalam lingkup fisika medik dan teknik spektroskopi modern. Dengan perpaduan antara kajian teoretis dan eksperimen, laboratorium ini menjadi wahana bagi mahasiswa untuk memahami interaksi radiasi dengan materi biologis, teknik pencitraan medis, keselamatan radiasi, serta metode spektroskopi untuk karakterisasi material.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Penelitian S1 Section -->
+  <section id="penelitian" class="bg-pattern">
+    <div class="container">
+      <h2 class="section-title">Jenis Penelitian S1</h2>
+      <div class="text-center mb-5">
+        <span class="category-badge">Radioterapi dan Radiodiagnostik</span>
+        <p class="text-muted mt-2">Universitas Hasanuddin</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card p-4 research-card">
+            <div class="research-number">1</div>
+            <h6 class="card-title mb-3">Task Transfer Function</h6>
+            <p class="mb-0">Analisis task transfer function berdasarkan nilai linearitas CT number dan CNR menggunakan phantom AAPM dan ACR</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card p-4 research-card">
+            <div class="research-number">2</div>
+            <h6 class="card-title mb-3">Teknik Standar Dose vs Low Dose</h6>
+            <p class="mb-0">Pengaruh teknik standar dose dan low dose terhadap keluaran radiasi dan kualitas citra pada pemeriksaan CT-Scan kepala</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card p-4 research-card">
+            <div class="research-number">3</div>
+            <h6 class="card-title mb-3">Estimasi Nilai CTR</h6>
+            <p class="mb-0">Estimasi nilai CTR terhadap variasi FFD dan kolimasi pada pemeriksaan thorax</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card p-4 research-card">
+            <div class="research-number">4</div>
+            <h6 class="card-title mb-3">Low Contrast & Noise Ratio</h6>
+            <p class="mb-0">Analisis nilai low contrast dan noise ratio citra pasien plak koroner menggunakan IndQCT</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card p-4 research-card">
+            <div class="research-number">5</div>
+            <h6 class="card-title mb-3">Multi-Leaf Collimator (MLC)</h6>
+            <p class="mb-0">Analisis penggunaan multi-leaf collimator (MLC) terhadap distribusi dosis OAR (Organ At Risk) dengan teknik IMRT pada kasus nasofaring</p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card p-4 research-card">
+            <div class="research-number">6</div>
+            <h6 class="card-title mb-3">Evaluasi Parameter IndQCT</h6>
+            <p class="mb-0">Evaluasi parameter IndQCT menggunakan citra pasien plak koroner</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visi Misi Section -->
+  <section id="visi-misi" class="bg-light-section">
+    <div class="container">
+      <h2 class="section-title">Visi & Misi</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card p-5">
+            <div class="mb-3">
+              <i class="bi bi-eye" style="font-size: 2.5rem; color: var(--unhas-maroon);"></i>
+            </div>
+            <h4 class="card-title mb-4">Visi</h4>
+            <p style="line-height: 1.8;">Menjadi laboratorium unggul dan pusat rujukan dalam penelitian serta pengembangan ilmu Fisika Medik dan Spektroskopi di Indonesia Timur, yang berkontribusi pada kemajuan sains dan peningkatan kualitas layanan kesehatan berbasis teknologi fisika.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card p-5">
+            <div class="mb-3">
+              <i class="bi bi-flag" style="font-size: 2.5rem; color: var(--unhas-maroon);"></i>
+            </div>
+            <h4 class="card-title mb-4">Misi</h4>
+            <ol class="mb-0" style="line-height: 1.8;">
+              <li class="mb-2">Menyelenggarakan pendidikan dan praktikum yang berkualitas dalam bidang fisika medik dan spektroskopi.</li>
+              <li class="mb-2">Mengembangkan penelitian inovatif yang mendukung pemanfaatan radiasi secara aman dan efektif dalam dunia medis.</li>
+              <li class="mb-2">Mendorong pemanfaatan teknologi spektroskopi untuk analisis material, lingkungan, dan biomolekuler.</li>
+              <li class="mb-2">Menjalin kemitraan dengan rumah sakit, lembaga riset, dan instansi terkait dalam penerapan ilmu fisika di masyarakat.</li>
+              <li class="mb-0">Menghasilkan lulusan yang kompeten, berintegritas, dan mampu bersaing di bidang kesehatan, industri, maupun akademik.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bidang Kajian Section -->
+  <section id="bidang">
+    <div class="container">
+      <h2 class="section-title">Bidang Kajian Utama</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card p-5">
+            <div class="mb-3">
+              <i class="bi bi-heart-pulse" style="font-size: 2.5rem; color: var(--unhas-maroon);"></i>
+            </div>
+            <h4 class="card-title mb-4">Fisika Medik</h4>
+            <p class="mb-3">Mengkaji penerapan fisika dalam dunia kesehatan dan radiologi, meliputi:</p>
+            <ul style="line-height: 1.8;">
+              <li>Interaksi radiasi dengan jaringan biologis</li>
+              <li>Radiologi diagnostik (CT-Scan, X-ray, fluoroskopi, mammografi)</li>
+              <li>Radioterapi dan proteksi radiasi</li>
+              <li>Pengukuran dosis dan dosimetri</li>
+              <li>Alat-alat deteksi radiasi (ion chamber, GM counter, TLD, dsb.)</li>
+              <li>Quality control (QC) untuk peralatan medis</li>
+              <li>Prinsip pencitraan dan analisis citra medis</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card p-5">
+            <div class="mb-3">
+              <i class="bi bi-rainbow" style="font-size: 2.5rem; color: var(--unhas-maroon);"></i>
+            </div>
+            <h4 class="card-title mb-4">Spektroskopi</h4>
+            <p class="mb-3">Mempelajari karakteristik materi melalui interaksi gelombang elektromagnetik dengan atom atau molekul. Kajian mencakup:</p>
+            <ul style="line-height: 1.8;">
+              <li>Spektroskopi UV-Vis</li>
+              <li>Spektroskopi IR (Infrared)</li>
+              <li>Spektroskopi Raman</li>
+              <li>Spektroskopi fluoresensi</li>
+              <li>Analisis material dan biomolekul</li>
+              <li>Identifikasi zat kimia, mineral, dan senyawa organik</li>
+              <li>Kajian struktur molekul dan sifat optik material</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fasilitas Section -->
+  <section id="fasilitas" class="bg-light-section">
+    <div class="container">
+      <h2 class="section-title">Fasilitas Laboratorium</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card icon-card">
+            <i class="bi bi-radioactive"></i>
+            <h5 class="card-title mb-3">Alat Ukur Radiasi</h5>
+            <p class="card-text">Alat ukur radiasi (Ion Chamber, Survey Meter, GM Counter), Dosimeter (TLD, film badge, pocket dosimeter), Sumber radiasi aman untuk praktikum (check source Cs-137, Co-60)</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card icon-card">
+            <i class="bi bi-reception-4"></i>
+            <h5 class="card-title mb-3">Spektroskopi</h5>
+            <p class="card-text">Spektrofotometer UV-Vis, Spektrometer Raman, Perangkat FTIR</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card icon-card">
+            <i class="bi bi-laptop"></i>
+            <h5 class="card-title mb-3">Komputasi & Ruangan</h5>
+            <p class="card-text">Sistem komputer untuk simulasi dan pengolahan data (ImageJ, MATLAB, dsb.), Ruang praktikum, ruang riset, dan fasilitas pendukung lainnya</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kegiatan Section -->
+  <section id="kegiatan" class="bg-pattern">
+    <div class="container">
+      <h2 class="section-title">Kegiatan Laboratorium</h2>
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6">
+          <div class="card icon-card">
+            <i class="bi bi-book"></i>
+            <h5 class="card-title mb-3">Praktikum</h5>
+            <p class="card-text">Praktikum rutin mahasiswa Fisika, Fisika Medik, dan peminatan Optik</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card icon-card">
+            <i class="bi bi-search"></i>
+            <h5 class="card-title mb-3">Penelitian</h5>
+            <p class="card-text">Penelitian dosen dan mahasiswa (skripsi, tesis, dan proyek riset)</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card icon-card">
+            <i class="bi bi-shield-check"></i>
+            <h5 class="card-title mb-3">Pelatihan</h5>
+            <p class="card-text">Pelatihan proteksi radiasi dan dosimetri</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card icon-card">
+            <i class="bi bi-people"></i>
+            <h5 class="card-title mb-3">Kolaborasi</h5>
+            <p class="card-text">Kerja sama dengan rumah sakit, laboratorium kesehatan, serta instansi pemerintah</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tujuan Section -->
+  <section id="tujuan" class="bg-light-section">
+    <div class="container">
+      <h2 class="section-title">Tujuan Laboratorium</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="card p-5">
+            <ul class="mb-0" style="line-height: 2;">
+              <li class="mb-3">Meningkatkan pemahaman mahasiswa terhadap aplikasi fisika dalam dunia medis dan analisis material</li>
+              <li class="mb-3">Menghasilkan riset berkualitas yang bermanfaat bagi perkembangan ilmu pengetahuan</li>
+              <li class="mb-3">Menyediakan layanan ilmiah bagi masyarakat akademik dan profesional</li>
+              <li class="mb-0">Mendorong penguatan kompetensi tenaga muda di bidang kesehatan dan teknologi radiasi</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lokasi Section -->
+  <section id="lokasi">
+    <div class="container">
+      <h2 class="section-title">Lokasi Laboratorium</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="map-container">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3973.82270729205!2d119.48343797436463!3d-5.132237151923077!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dbefb8c3aa414f7%3A0x59585e28c7ee3ebc!2sFakultas%20Matematika%20dan%20Ilmu%20Pengetahuan%20Alam%20UNHAS!5e0!3m2!1sid!2sid!4v1764075528068!5m2!1sid!2sid" 
+              width="100%" 
+              height="450"
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <div class="text-center mt-4">
+            <p class="lead"><i class="bi bi-geo-alt-fill text-danger me-2"></i>Fakultas MIPA, Universitas Hasanuddin, Tamalanrea, Makassar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="mb-2">&copy; 2025 Laboratorium Fisika Medik & Spektroskopi - Universitas Hasanuddin</p>
+      <p class="mb-0">Departemen Fisika, FMIPA UNHAS</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Add fade-in animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.card, .research-card').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

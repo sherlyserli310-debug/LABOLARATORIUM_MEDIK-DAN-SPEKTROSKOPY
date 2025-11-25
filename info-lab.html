@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informasi Lab - Fisika Medik & Spektroskopi</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --unhas-maroon: #8B1538;
+      --unhas-gold: #D4AF37;
+      --unhas-light: #FFF8E7;
+      --unhas-dark: #5A0E24;
+      --text-dark: #2c3e50;
+      --gray-light: #f8f9fa;
+    }
+
+    * {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(135deg, var(--unhas-maroon) 0%, var(--unhas-dark) 100%) !important;
+      box-shadow: 0 2px 20px rgba(139, 21, 56, 0.3);
+      padding: 1rem 0;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: white !important;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .navbar-brand img {
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover img {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .nav-link {
+      color: rgba(255,255,255,0.9) !important;
+      font-weight: 500;
+      transition: all 0.3s;
+      padding: 0.5rem 1rem !important;
+      margin: 0 0.2rem;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--unhas-gold);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .nav-link:hover::after {
+      width: 80%;
+    }
+
+    .nav-link:hover {
+      color: var(--unhas-gold) !important;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Hero Section */
+    .hero-info {
+      background: linear-gradient(135deg, var(--unhas-maroon) 0%, var(--unhas-dark) 50%, #3a0818 100%);
+      color: white;
+      padding: 8rem 2rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-info::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* Content Section */
+    .content-section {
+      margin-top: -4rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .content-card {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      color: var(--unhas-maroon);
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--unhas-maroon), var(--unhas-gold));
+      border-radius: 2px;
+    }
+
+    .intro-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-dark);
+      margin-bottom: 2rem;
+    }
+
+    /* Feature Cards */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    /* New: Equipment Grid */
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .equipment-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    /* larger visible image area by default */
+    .equipment-image {
+      width: 100%;
+      height: 220px; /* increased from 180px */
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 1rem;
+      transition: transform 0.45s cubic-bezier(.2,.8,.2,1), height 0.45s cubic-bezier(.2,.8,.2,1);
+      transform-origin: center center;
+    }
+
+    /* scale image smoothly on hover; keep image centered while zooming */
+    .equipment-card:hover .equipment-image {
+      transform: scale(1.12);
+      /* keep height stable while zooming so layout doesn't jump */
+      height: 220px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+
+    /* minor uplift for the whole card */
+    .equipment-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 44px rgba(139, 21, 56, 0.12);
+    }
+
+    .equipment-title {
+      color: var(--unhas-maroon);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .equipment-desc {
+      color: var(--text-dark);
+      line-height: 1.6;
+      font-size: 0.98rem;
+      margin: 0;
+    }
+
+    /* Tujuan Section */
+    .tujuan-card {
+      background: linear-gradient(135deg, var(--unhas-maroon), var(--unhas-dark));
+      border-radius: 20px;
+      padding: 3rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tujuan-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 200px;
+      height: 200px;
+      background: var(--unhas-gold);
+      opacity: 0.1;
+      border-radius: 50%;
+      transform: translate(30%, -30%);
+    }
+
+    .tujuan-card .section-title {
+      color: white;
+    }
+
+    .tujuan-card .section-title::after {
+      background: linear-gradient(90deg, var(--unhas-gold), white);
+    }
+
+    .tujuan-text {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 2rem;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(139, 21, 56, 0.15);
+    }
+
+    .stat-icon {
+      font-size: 3rem;
+      color: var(--unhas-gold);
+      margin-bottom: 1rem;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--unhas-maroon);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--unhas-dark) 0%, var(--unhas-maroon) 100%);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      font-weight: 300;
+      margin-top: 4rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-info {
+        padding: 6rem 1rem 4rem;
+      }
+
+      .content-card,
+      .tujuan-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .equipment-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/Logo-Resmi-Unhas-1.png" alt="Logo UNHAS" height="45">
+        <span>Lab Fisika Medik & Spektroskopi</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link active" href="info-lab.html">Informasi Lab</a></li>
+          <li class="nav-item"><a class="nav-link" href="biodata.html">Biodata</a></li>
+          <li class="nav-item"><a class="nav-link" href="anggota.html">Anggota</a></li>
+          <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-info">
+    <div class="container text-center">
+      <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 1rem;">Informasi Laboratorium</h1>
+      <p style="font-size: 1.2rem; color: var(--unhas-gold);">Fasilitas, Kegiatan, dan Peran Laboratorium</p>
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <section>
+    <div class="container content-section">
+      
+      <!-- Tentang Lab -->
+      <div class="content-card">
+        <h2 class="section-title"><i class="bi bi-info-circle-fill me-3"></i>Tentang Laboratorium</h2>
+        <p class="intro-text">
+          Laboratorium Fisika Medik & Spektroskopi adalah ruang pengembangan dan pembelajaran dalam bidang fisika medis, spektroskopi, serta sistem instrumentasi medis. Laboratorium ini berperan penting dalam mendukung kegiatan akademik, praktikum, penelitian, dan proyek mahasiswa yang berfokus pada penerapan teknologi fisika dalam bidang kesehatan dan diagnostik medis.
+        </p>
+      </div>
+
+      <!-- Fasilitas & Kegiatan -->
+      <div class="content-card">
+        <h2 class="section-title"><i class="bi bi-stars me-3"></i>Fasilitas & Kegiatan Utama</h2>
+        
+        <div class="feature-grid">
+          <!-- Peralatan -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-tools"></i>
+            </div>
+            <h3 class="feature-title">Peralatan & Fasilitas</h3>
+            <p class="feature-desc">
+              Laboratorium dilengkapi dengan spektrofotometer, osiloskop digital, multimeter presisi, sinyal generator, power supply, serta perangkat pengukuran radiasi untuk mendukung eksperimen fisika medis, spektroskopi, dan sistem instrumentasi kesehatan.
+            </p>
+          </div>
+
+          <!-- Kegiatan -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-diagram-3-fill"></i>
+            </div>
+            <h3 class="feature-title">Kegiatan & Praktikum</h3>
+            <p class="feature-desc">
+              Mahasiswa melakukan praktikum spektroskopi, pengukuran radiasi, kalibrasi alat medis, analisis sampel biomedis, perancangan sistem diagnostik, hingga proyek berbasis sensor biomedis dan sistem monitoring kesehatan dengan pendekatan riset terapan.
+            </p>
+          </div>
+
+          <!-- Penelitian -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi bi-lightbulb-fill"></i>
+            </div>
+            <h3 class="feature-title">Penelitian & Inovasi</h3>
+            <p class="feature-desc">
+              Laboratorium mendorong penelitian dalam bidang fisika medis, spektroskopi molekuler, instrumentasi biomedis, dan aplikasi fisika dalam diagnostik kesehatan. Mahasiswa terlibat dalam publikasi ilmiah dan pengembangan teknologi kesehatan inovatif.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- New: Alat Lab Utama -->
+      <div class="content-card">
+        <h2 class="section-title"><i class="bi bi-box-seam me-3"></i>Alat Alat Laboratorium</h2>
+        <div class="equipment-grid">
+          <div class="equipment-card">
+            <img src="images/Galeri Alat Lab/alat1.jpeg" class="equipment-image">
+            <h4 class="equipment-title">Dosimeter </h4>
+            <p class="equipment-desc">Dosimeter radiasi adalah perangkat yang mengukur serapan dosis radiasi pengion.</p>
+          </div>
+
+          <div class="equipment-card">
+            <img src="images/Galeri Alat Lab/alat2.jpeg" class="equipment-image">
+            <h4 class="equipment-title">Survey Meter</h4>
+            <p class="equipment-desc">Dipakai untuk mengecek tingkat radiasi ruangan, area kerja, atau kebocoran radiasi pada alat sinar-X.</p>
+          </div>
+
+          <div class="equipment-card">
+            <img src="images/Galeri Alat Lab/alat3.jpeg" class="equipment-image">
+            <h4 class="equipment-title">Geiger-Müller Counter (Geiger Counter)</h4>
+            <p class="equipment-desc">Mendeteksi dan menghitung tingkat radiasi ionisasi di lingkungan, seperti sinar alfa, beta, dan gamma.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tujuan Lab -->
+      <div class="tujuan-card">
+        <h2 class="section-title"><i class="bi bi-bullseye me-3"></i>Tujuan Laboratorium</h2>
+        <p class="tujuan-text">
+          Laboratorium ini bertujuan menghasilkan lulusan yang terampil dalam bidang fisika medis, spektroskopi, dan sistem instrumentasi kesehatan. Mahasiswa diharapkan mampu mengintegrasikan konsep fisika dengan teknologi medis, mengembangkan solusi berbasis pengukuran dan sensor biomedis, menganalisis sampel menggunakan teknik spektroskopi, serta berkontribusi pada kemajuan industri kesehatan dan penelitian berbasis sains medis untuk meningkatkan kualitas diagnostik dan terapi.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="mb-2">&copy; 2025 Laboratorium Fisika Medik & Spektroskopi - Universitas Hasanuddin</p>
+      <p class="mb-0">Departemen Fisika, FMIPA UNHAS</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
